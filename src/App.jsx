@@ -60,10 +60,13 @@ const {
 
 
 function App() {
-  const [currentPage, setCurrentPage] = useState('home');
+  const [currentPage, setCurrentPage] = useState(() => {
+    return localStorage.getItem('lmo_last_page') || 'home';
+  });
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    localStorage.setItem('lmo_last_page', currentPage);
   }, [currentPage]);
 
   // Helper to render the ONLY the middle content
